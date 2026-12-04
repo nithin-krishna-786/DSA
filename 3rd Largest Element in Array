@@ -1,0 +1,84 @@
+
+//NAIVE
+
+import java.util.*;
+
+public class GFG {
+    public static int thirdLargest(List<Integer> arr)
+    {
+        int n = arr.size();
+
+        // If the array has less than 3 elements, return -1
+        if (n < 3) {
+            return -1;
+        }
+
+        // Sort the list
+        Collections.sort(arr);
+
+        // Return the third largest element
+        return arr.get(n - 3);
+    }
+
+    public static void main(String[] args)
+    {
+        List<Integer> arr
+            = new ArrayList<>(Arrays.asList(2, 4, 1, 3, 5));
+
+        System.out.println(thirdLargest(arr));
+    }
+}
+
+
+import java.util.*;
+
+class GFG {
+    static int thirdLargest(List<Integer> arr)
+    {
+        int n = arr.size();
+
+        int first = Integer.MIN_VALUE,
+            second = Integer.MIN_VALUE,
+            third = Integer.MIN_VALUE;
+
+        // If length of array is less than 3, return -1
+        if (n < 3) {
+            return -1;
+        }
+
+        for (int i = 0; i < n; i++) {
+
+            // If arr[i] is greater than first,
+            // set third to second, second to
+            // first and first to arr[i].
+            if (arr.get(i) > first) {
+                third = second;
+                second = first;
+                first = arr.get(i);
+            }
+
+            // If arr[i] is greater than second,
+            // set third to second and second
+            // to arr[i].
+            else if (arr.get(i) > second) {
+                third = second;
+                second = arr.get(i);
+            }
+
+            // If arr[i] is greater than third,
+            // set third to arr[i].
+            else if (arr.get(i) > third) {
+                third = arr.get(i);
+            }
+        }
+
+        // Return the third largest element
+        return third;
+    }
+
+    public static void main(String[] args)
+    {
+        List<Integer> arr = Arrays.asList(2, 4, 1, 3, 5);
+        System.out.println(thirdLargest(arr));
+    }
+}
